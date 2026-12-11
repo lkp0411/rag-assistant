@@ -1,0 +1,11 @@
+models/
+index/
+__pycache__/
+*.pyc
+
+# 评测产物不入库
+*.csv
+*.jsonl
+
+# 但 30 题评测集本身要进仓库
+!rag_evalset.jsonl
