@@ -1,14 +1,24 @@
 import os
+import sys
 import json
 import faiss
 import numpy as np
 from sentence_transformers import SentenceTransformer
-from day2_chunking import chunk # 复用你昨天写的切分函数
 
-# 1. 加载模型（注意路径）
-model = SentenceTransformer("./models/bge-small-zh-v1.5")
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
 
-def process_docs(docs_dir="docs",index_dir="index"):
+from app.chunking import chunk
+
+# 1. 加载模型（可用环境变量 BGE_MODEL 覆盖，默认读仓库 models/）
+BGE_PATH = os.environ.get("BGE_MODEL") or os.path.join(ROOT_DIR, "models", "bge-small-zh-v1.5")
+model = SentenceTransformer(BGE_PATH)
+
+
+def process_docs(docs_dir=None, index_dir=None):
+    docs_dir = docs_dir or os.path.join(ROOT_DIR, "docs")
+    index_dir = index_dir or os.path.join(ROOT_DIR, "index")
     os.makedirs(index_dir,exist_ok=True)
 
     all_chunks=[]
