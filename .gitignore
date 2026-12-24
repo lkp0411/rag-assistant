@@ -5,3 +5,5 @@ __pycache__/
 .vscode/
 .env
 *.log
+*.gguf
+deploy/llama/

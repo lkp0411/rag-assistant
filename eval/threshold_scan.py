@@ -1,17 +1,9 @@
 import json
-import os
-import sys
-
-ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-EVAL_DIR = os.path.dirname(os.path.abspath(__file__))
-if ROOT_DIR not in sys.path:
-    sys.path.insert(0, ROOT_DIR)
-
 import matplotlib.pyplot as plt
 from app.retrieve import retrieve
 
 # 读测试集（用扩容后重标 gold 的版本）
-with open(os.path.join(EVAL_DIR, "rag_evalset_v2.jsonl"),"r",encoding="utf-8") as f:
+with open("eval/rag_evalset_v2.jsonl","r",encoding="utf-8") as f:
     data = [json.loads(l) for l in f if l.strip()]
 
 rows = []
@@ -29,7 +21,7 @@ for it in data:
     })
 
 # 导出分数
-with open(os.path.join(EVAL_DIR, "scores.json"),"w",encoding="utf-8") as f:
+with open("eval/scores.json","w",encoding="utf-8") as f:
     json.dump(rows,f,ensure_ascii=False,indent=2)
 
 # 扫描 0.40 -> 0.60，步长 0.02
@@ -63,5 +55,5 @@ plt.title("阈值扫描：正确拒答率 vs 误拒率")
 plt.grid(True, alpha=0.3)
 plt.legend()
 plt.tight_layout()
-plt.savefig(os.path.join(EVAL_DIR, "threshold_scan.png"), dpi=150)
+plt.savefig("eval/threshold_scan.png", dpi=150)
 plt.close()

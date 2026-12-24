@@ -13,14 +13,6 @@ import csv
 import json
 import re
 import time
-import os
-import sys
-
-ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-EVAL_DIR = os.path.dirname(os.path.abspath(__file__))
-if ROOT_DIR not in sys.path:
-    sys.path.insert(0, ROOT_DIR)
-
 
 from app.answer import ask_rag
 
@@ -42,7 +34,7 @@ def main():
     args = ap.parse_args()
     use_rerank = args.group == "C"
 
-    items = [json.loads(l) for l in open(os.path.join(EVAL_DIR, "rag_evalset.jsonl"), encoding="utf-8") if l.strip()]
+    items = [json.loads(l) for l in open("eval/rag_evalset.jsonl", encoding="utf-8") if l.strip()]
     rows, raw = [], []
     t_all = time.time()
 
@@ -66,7 +58,7 @@ def main():
             "final_refused": "是" if info["refused"] else "否",
             "intercepts": ",".join(info["intercepts"]) or "-",
             "raw_citations": ",".join(map(str, info["citations"])) or "-",
-            "valid_citation": "是" if info.get("valid_citation", info.get("verified")) else "否",
+            "valid_citation": "是" if info["valid_citation"] else "否",
             "answer": answer.replace("\n", " ").strip(),
             "耗时s": f"{cost:.1f}",
         })
@@ -77,12 +69,12 @@ def main():
         print(f"[{n}/{len(items)}] {it['id']:2d} {it['type']:9s} {cost:4.1f}s "
               f"refused={info['refused']} cites={info['citations']} {info['intercepts']}", flush=True)
 
-    out_csv = os.path.join(EVAL_DIR, f"eval_{args.group}.csv")
+    out_csv = f"eval/eval_{args.group}.csv"
     with open(out_csv, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=CSV_FIELDS)
         w.writeheader()
         w.writerows(rows)
-    with open(os.path.join(EVAL_DIR, f"eval_{args.group}_raw.jsonl"), "w", encoding="utf-8") as f:
+    with open(f"eval/eval_{args.group}_raw.jsonl", "w", encoding="utf-8") as f:
         for r in raw:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
 

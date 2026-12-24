@@ -18,14 +18,6 @@ import csv
 import json
 import re
 import time
-import os
-import sys
-
-ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-EVAL_DIR = os.path.dirname(os.path.abspath(__file__))
-if ROOT_DIR not in sys.path:
-    sys.path.insert(0, ROOT_DIR)
-
 
 from app.answer import ask_rag  # 会顺带加载 Qwen + BGE
 
@@ -58,9 +50,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--type", default="all", choices=["all", "single", "multi", "no_answer"])
     ap.add_argument("--top_k", type=int, default=5, help="检索条数，跨段题建议 5")
-    ap.add_argument("--out", default=os.path.join(EVAL_DIR, "eval_manual.csv"))
-    ap.add_argument("--raw-out", default=os.path.join(EVAL_DIR, "eval_manual_raw.jsonl"))
-    ap.add_argument("--evalset", default=os.path.join(EVAL_DIR, "rag_evalset.jsonl"), help="测试集文件")
+    ap.add_argument("--out", default="eval_manual.csv")
+    ap.add_argument("--raw-out", default="eval_manual_raw.jsonl")
+    ap.add_argument("--evalset", default="eval/rag_evalset.jsonl", help="测试集文件")
     args = ap.parse_args()
 
     items = [json.loads(l) for l in open(args.evalset, encoding="utf-8") if l.strip()]
