@@ -48,8 +48,8 @@ uvicorn app.main:app --port 8000
 - **Prompt 后置 + 代码拦截**：拒答率 10%→90%，可答题引用率 0%→15%。
 - **扩容到 380 chunk**：Recall@3 95%、Recall@5 100%，与 33 chunk 持平；单次检索平均 10.5ms。
 - **阈值扫描（top1 < t 强制拒答）**：t=0.50 正确拒答 70% / 误拒 0%；t=0.58 → 90% / 10%；t=0.60 → 100% / 10%。
-- **端到端（3B HTTP 后端，稳态）**：total 473ms，其中 generate 359ms（76%）、retrieve 115ms（24%）。
-- **llama.cpp 参数扫描（Q4_K_M，短 prompt 基准）**：`-c 4096 -np 4` 并发 1/2/4/8 = 111/181/237/231 tok/s；`-np 8` = 113/188/278/253 tok/s、P95(8) 4.21→3.77s；`-c 8192` 无吞吐收益且显存 +146MiB。
+- **端到端（3B HTTP 后端，稳态）**：total 0.5–0.8s，其中 generate 0.36–0.64s（76%–81%）、retrieve 115–135ms（19%–24%）。
+- **llama.cpp 参数扫描（Q4_K_M，短 prompt 基准）**：`-c 4096 -np 4` 并发 1/2/4/8 = 108/169/254/239 tok/s；`-np 8` = 107/179/251/338 tok/s、P95(8) 4.14→2.89s、TTFT P95 1701→163ms；`-c 8192` 无吞吐收益且显存 +146MiB。
 - **量化对比（闭卷 10 题）**：Q4_K_M 4.3GB，Q8_0 5.4GB；同 GPU 下 Q4 约快 1.4×。
 
 > 完整实验记录（含失败案例、口径与复现脚本）见 [`eval/eval_report.md`](eval/eval_report.md) 与 [`bench_result.md`](bench_result.md)。
